@@ -1,0 +1,326 @@
+{
+ "id": "architecture-circuit",
+ "tab": "Architecture: circuit",
+ "title": "How the constitutional circuit imports across the code",
+ "illustrative": false,
+ "height": 600,
+ "note": "Real scan of scan_architecturev5.py. Shows only the eight circuit groups the scanner itself defines (Constitutional Physics, Orchestration / WFF, VDK / Verification, Immune / Repair, PhyOS Sensing, IatrOS, Substrate / LM Studio, PCG Shadow / Veto). A link's width is the number of file-to-file imports from one submodule into another (pairs with fewer than 2 are left out). Imports form cycles, which a Sankey cannot draw, so only edges running forward in the scanner's layer order are kept: 25 edges (96 imports) running backwards are not drawn. This is code coupling, not runtime data flow.",
+ "nodes": [
+  {
+   "id": "m22",
+   "label": "Analysis Flows",
+   "group": "data"
+  },
+  {
+   "id": "m27",
+   "label": "Expression / Solution Flows",
+   "group": "reason"
+  },
+  {
+   "id": "m28",
+   "label": "Constitutional Scoring",
+   "group": "reason",
+   "item": "D2"
+  },
+  {
+   "id": "m29",
+   "label": "Governance Harmonization",
+   "group": "reason"
+  },
+  {
+   "id": "m30",
+   "label": "Evolutionary Loop",
+   "group": "reason",
+   "item": "D1"
+  },
+  {
+   "id": "m32",
+   "label": "WFF Orchestrator",
+   "group": "reason"
+  },
+  {
+   "id": "m33",
+   "label": "PCG Shadow Phases",
+   "group": "data",
+   "item": "C1"
+  },
+  {
+   "id": "m34",
+   "label": "WFF Phases 0-10",
+   "group": "reason",
+   "item": "D3"
+  },
+  {
+   "id": "m35",
+   "label": "Genotype / Pressures",
+   "group": "reason",
+   "item": "D4"
+  },
+  {
+   "id": "m37",
+   "label": "Mutation / Variation",
+   "group": "reason",
+   "item": "D1"
+  },
+  {
+   "id": "m39",
+   "label": "Objection Generator",
+   "group": "reason",
+   "item": "E1"
+  },
+  {
+   "id": "m41",
+   "label": "PCG Compiler",
+   "group": "data",
+   "item": "C1"
+  },
+  {
+   "id": "m42",
+   "label": "PCG Contract",
+   "group": "data",
+   "item": "C2"
+  },
+  {
+   "id": "m44",
+   "label": "PCG Frames",
+   "group": "data",
+   "item": "C1"
+  },
+  {
+   "id": "m45",
+   "label": "PCG Gates",
+   "group": "data",
+   "item": "D2"
+  },
+  {
+   "id": "m46",
+   "label": "PCG Registries",
+   "group": "data",
+   "item": "D4"
+  },
+  {
+   "id": "m47",
+   "label": "Vendored case-graph copy",
+   "group": "data"
+  },
+  {
+   "id": "m48",
+   "label": "PhyOS Kernel",
+   "group": "reason",
+   "item": "D5"
+  },
+  {
+   "id": "m49",
+   "label": "Kinetic / Metabolic Pillars",
+   "group": "reason"
+  },
+  {
+   "id": "m50",
+   "label": "Substrate Profiles",
+   "group": "reason"
+  },
+  {
+   "id": "m51",
+   "label": "Iatros Actions",
+   "group": "reason",
+   "item": "D5"
+  },
+  {
+   "id": "m55",
+   "label": "Semantic Verification",
+   "group": "data"
+  },
+  {
+   "id": "m56",
+   "label": "Meta Specs",
+   "group": "data"
+  },
+  {
+   "id": "m58",
+   "label": "Substrate Router/Types",
+   "group": "frame"
+  },
+  {
+   "id": "m59",
+   "label": "Phi-4 Local Substrate",
+   "group": "frame"
+  },
+  {
+   "id": "m76",
+   "label": "GPU / Substrate Telemetry",
+   "group": "frame"
+  }
+ ],
+ "links": [
+  {
+   "source": "m22",
+   "target": "m35",
+   "value": 2
+  },
+  {
+   "source": "m27",
+   "target": "m58",
+   "value": 4
+  },
+  {
+   "source": "m28",
+   "target": "m58",
+   "value": 2
+  },
+  {
+   "source": "m28",
+   "target": "m51",
+   "value": 2
+  },
+  {
+   "source": "m28",
+   "target": "m48",
+   "value": 2
+  },
+  {
+   "source": "m29",
+   "target": "m55",
+   "value": 2
+  },
+  {
+   "source": "m30",
+   "target": "m37",
+   "value": 10
+  },
+  {
+   "source": "m30",
+   "target": "m48",
+   "value": 4
+  },
+  {
+   "source": "m30",
+   "target": "m51",
+   "value": 4
+  },
+  {
+   "source": "m30",
+   "target": "m35",
+   "value": 3
+  },
+  {
+   "source": "m32",
+   "target": "m34",
+   "value": 24
+  },
+  {
+   "source": "m32",
+   "target": "m33",
+   "value": 6
+  },
+  {
+   "source": "m34",
+   "target": "m35",
+   "value": 4
+  },
+  {
+   "source": "m34",
+   "target": "m39",
+   "value": 2
+  },
+  {
+   "source": "m33",
+   "target": "m58",
+   "value": 2
+  },
+  {
+   "source": "m33",
+   "target": "m47",
+   "value": 13
+  },
+  {
+   "source": "m35",
+   "target": "m37",
+   "value": 3
+  },
+  {
+   "source": "m35",
+   "target": "m55",
+   "value": 2
+  },
+  {
+   "source": "m37",
+   "target": "m58",
+   "value": 8
+  },
+  {
+   "source": "m37",
+   "target": "m51",
+   "value": 2
+  },
+  {
+   "source": "m37",
+   "target": "m48",
+   "value": 2
+  },
+  {
+   "source": "m51",
+   "target": "m76",
+   "value": 4
+  },
+  {
+   "source": "m48",
+   "target": "m50",
+   "value": 10
+  },
+  {
+   "source": "m48",
+   "target": "m76",
+   "value": 5
+  },
+  {
+   "source": "m48",
+   "target": "m49",
+   "value": 8
+  },
+  {
+   "source": "m49",
+   "target": "m50",
+   "value": 6
+  },
+  {
+   "source": "m58",
+   "target": "m59",
+   "value": 2
+  },
+  {
+   "source": "m58",
+   "target": "m76",
+   "value": 2
+  },
+  {
+   "source": "m55",
+   "target": "m56",
+   "value": 42
+  },
+  {
+   "source": "m49",
+   "target": "m76",
+   "value": 3
+  },
+  {
+   "source": "m41",
+   "target": "m42",
+   "value": 40
+  },
+  {
+   "source": "m41",
+   "target": "m46",
+   "value": 5
+  },
+  {
+   "source": "m44",
+   "target": "m45",
+   "value": 6
+  },
+  {
+   "source": "m45",
+   "target": "m46",
+   "value": 2
+  }
+ ]
+}

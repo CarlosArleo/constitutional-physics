@@ -1,0 +1,1018 @@
+{
+ "id": "architecture-all-modules",
+ "tab": "Architecture: all modules",
+ "title": "Imports between every code submodule",
+ "illustrative": false,
+ "height": 760,
+ "note": "Real scan of scan_architecturev5.py. Shows every submodule with at least two imports between them. A link's width is the number of file-to-file imports from one submodule into another (pairs with fewer than 2 are left out). Imports form cycles, which a Sankey cannot draw, so only edges running forward in the scanner's layer order are kept: 65 edges (437 imports) running backwards are not drawn. This is code coupling, not runtime data flow.",
+ "nodes": [
+  {
+   "id": "m1",
+   "label": "General Components",
+   "group": "life"
+  },
+  {
+   "id": "m3",
+   "label": "Next.js Pages",
+   "group": "life"
+  },
+  {
+   "id": "m4",
+   "label": "Pipeline Components",
+   "group": "life"
+  },
+  {
+   "id": "m5",
+   "label": "shadcn/ui Primitives",
+   "group": "life"
+  },
+  {
+   "id": "m6",
+   "label": "Stage 1 UI",
+   "group": "life"
+  },
+  {
+   "id": "m7",
+   "label": "Stage 4 UI Panels",
+   "group": "life"
+  },
+  {
+   "id": "m8",
+   "label": "Stage 5 UI",
+   "group": "life"
+  },
+  {
+   "id": "m9",
+   "label": "Stage 4 Thesis Layers",
+   "group": "frame"
+  },
+  {
+   "id": "m11",
+   "label": "Walkthrough Cards",
+   "group": "life"
+  },
+  {
+   "id": "m12",
+   "label": "Walkthrough Document Library",
+   "group": "life"
+  },
+  {
+   "id": "m13",
+   "label": "Walkthrough Outputs",
+   "group": "life"
+  },
+  {
+   "id": "m14",
+   "label": "Hooks / Contexts",
+   "group": "life"
+  },
+  {
+   "id": "m15",
+   "label": "Backend API Handlers",
+   "group": "frame"
+  },
+  {
+   "id": "m16",
+   "label": "Backend App API",
+   "group": "frame"
+  },
+  {
+   "id": "m17",
+   "label": "Main Entry (index.ts)",
+   "group": "frame"
+  },
+  {
+   "id": "m18",
+   "label": "Frontend API Routes",
+   "group": "life"
+  },
+  {
+   "id": "m19",
+   "label": "Story of Place / Workshop",
+   "group": "frame"
+  },
+  {
+   "id": "m20",
+   "label": "Essential Processes / Relational Health",
+   "group": "frame"
+  },
+  {
+   "id": "m21",
+   "label": "Brief / Synthesis Flows",
+   "group": "frame"
+  },
+  {
+   "id": "m22",
+   "label": "Analysis Flows",
+   "group": "data"
+  },
+  {
+   "id": "m23",
+   "label": "Stage 4 Bridge",
+   "group": "frame"
+  },
+  {
+   "id": "m25",
+   "label": "Slot Compiler Core",
+   "group": "reason"
+  },
+  {
+   "id": "m26",
+   "label": "Document Handlers",
+   "group": "frame"
+  },
+  {
+   "id": "m27",
+   "label": "Expression / Solution Flows",
+   "group": "reason"
+  },
+  {
+   "id": "m28",
+   "label": "Constitutional Scoring",
+   "group": "reason",
+   "item": "D2"
+  },
+  {
+   "id": "m29",
+   "label": "Governance Harmonization",
+   "group": "reason"
+  },
+  {
+   "id": "m30",
+   "label": "Evolutionary Loop",
+   "group": "reason",
+   "item": "D1"
+  },
+  {
+   "id": "m31",
+   "label": "Mission Compiler",
+   "group": "reason"
+  },
+  {
+   "id": "m32",
+   "label": "WFF Orchestrator",
+   "group": "reason"
+  },
+  {
+   "id": "m33",
+   "label": "PCG Shadow Phases",
+   "group": "data",
+   "item": "C1"
+  },
+  {
+   "id": "m34",
+   "label": "WFF Phases 0-10",
+   "group": "reason",
+   "item": "D3"
+  },
+  {
+   "id": "m35",
+   "label": "Genotype / Pressures",
+   "group": "reason",
+   "item": "D4"
+  },
+  {
+   "id": "m36",
+   "label": "Stage 4 Types",
+   "group": "frame"
+  },
+  {
+   "id": "m37",
+   "label": "Mutation / Variation",
+   "group": "reason",
+   "item": "D1"
+  },
+  {
+   "id": "m38",
+   "label": "Stage 5 Grounds / Factbooks",
+   "group": "life"
+  },
+  {
+   "id": "m39",
+   "label": "Objection Generator",
+   "group": "reason",
+   "item": "E1"
+  },
+  {
+   "id": "m40",
+   "label": "Stage 5 Prompting / Schema",
+   "group": "life"
+  },
+  {
+   "id": "m41",
+   "label": "PCG Compiler",
+   "group": "data",
+   "item": "C1"
+  },
+  {
+   "id": "m42",
+   "label": "PCG Contract",
+   "group": "data",
+   "item": "C2"
+  },
+  {
+   "id": "m44",
+   "label": "PCG Frames",
+   "group": "data",
+   "item": "C1"
+  },
+  {
+   "id": "m45",
+   "label": "PCG Gates",
+   "group": "data",
+   "item": "D2"
+  },
+  {
+   "id": "m46",
+   "label": "PCG Registries",
+   "group": "data",
+   "item": "D4"
+  },
+  {
+   "id": "m47",
+   "label": "Vendored case-graph copy",
+   "group": "data"
+  },
+  {
+   "id": "m48",
+   "label": "PhyOS Kernel",
+   "group": "reason",
+   "item": "D5"
+  },
+  {
+   "id": "m49",
+   "label": "Kinetic / Metabolic Pillars",
+   "group": "reason"
+  },
+  {
+   "id": "m50",
+   "label": "Substrate Profiles",
+   "group": "reason"
+  },
+  {
+   "id": "m51",
+   "label": "Iatros Actions",
+   "group": "reason",
+   "item": "D5"
+  },
+  {
+   "id": "m52",
+   "label": "System Contract",
+   "group": "frame"
+  },
+  {
+   "id": "m53",
+   "label": "RAG / Knowledge Flows",
+   "group": "frame"
+  },
+  {
+   "id": "m55",
+   "label": "Semantic Verification",
+   "group": "data"
+  },
+  {
+   "id": "m56",
+   "label": "Meta Specs",
+   "group": "data"
+  },
+  {
+   "id": "m57",
+   "label": "Gemini Cloud Substrate",
+   "group": "frame"
+  },
+  {
+   "id": "m58",
+   "label": "Substrate Router/Types",
+   "group": "frame"
+  },
+  {
+   "id": "m59",
+   "label": "Phi-4 Local Substrate",
+   "group": "frame"
+  },
+  {
+   "id": "m60",
+   "label": "Data Integrations",
+   "group": "frame",
+   "item": "B1"
+  },
+  {
+   "id": "m61",
+   "label": "Planning APIs",
+   "group": "frame",
+   "item": "A1"
+  },
+  {
+   "id": "m63",
+   "label": "Decision (JEV / LLM engine)",
+   "group": "frame"
+  },
+  {
+   "id": "m64",
+   "label": "Document Extraction",
+   "group": "frame"
+  },
+  {
+   "id": "m65",
+   "label": "Lib (stateStore etc.)",
+   "group": "frame"
+  },
+  {
+   "id": "m68",
+   "label": "Misc Services",
+   "group": "frame"
+  },
+  {
+   "id": "m69",
+   "label": "Analysis Scripts (CPA / Enclosure)",
+   "group": "frame"
+  },
+  {
+   "id": "m70",
+   "label": "Fetch / Patch / Bulk Scripts",
+   "group": "frame"
+  },
+  {
+   "id": "m71",
+   "label": "Misc Scripts",
+   "group": "frame"
+  },
+  {
+   "id": "m72",
+   "label": "AI Shared Utils",
+   "group": "frame"
+  },
+  {
+   "id": "m73",
+   "label": "Backend Utils",
+   "group": "frame"
+  },
+  {
+   "id": "m74",
+   "label": "Frontend Utils",
+   "group": "life"
+  },
+  {
+   "id": "m75",
+   "label": "Genkit Config",
+   "group": "frame"
+  },
+  {
+   "id": "m76",
+   "label": "GPU / Substrate Telemetry",
+   "group": "frame"
+  },
+  {
+   "id": "m78",
+   "label": "Shared Types Package",
+   "group": "frame"
+  },
+  {
+   "id": "m79",
+   "label": "Planning Types",
+   "group": "frame"
+  }
+ ],
+ "links": [
+  {
+   "source": "m52",
+   "target": "m73",
+   "value": 2
+  },
+  {
+   "source": "m53",
+   "target": "m75",
+   "value": 6
+  },
+  {
+   "source": "m19",
+   "target": "m72",
+   "value": 4
+  },
+  {
+   "source": "m19",
+   "target": "m73",
+   "value": 4
+  },
+  {
+   "source": "m20",
+   "target": "m72",
+   "value": 6
+  },
+  {
+   "source": "m20",
+   "target": "m73",
+   "value": 6
+  },
+  {
+   "source": "m20",
+   "target": "m36",
+   "value": 2
+  },
+  {
+   "source": "m21",
+   "target": "m72",
+   "value": 6
+  },
+  {
+   "source": "m21",
+   "target": "m73",
+   "value": 6
+  },
+  {
+   "source": "m22",
+   "target": "m73",
+   "value": 16
+  },
+  {
+   "source": "m22",
+   "target": "m36",
+   "value": 4
+  },
+  {
+   "source": "m22",
+   "target": "m35",
+   "value": 2
+  },
+  {
+   "source": "m22",
+   "target": "m72",
+   "value": 2
+  },
+  {
+   "source": "m23",
+   "target": "m73",
+   "value": 4
+  },
+  {
+   "source": "m25",
+   "target": "m36",
+   "value": 2
+  },
+  {
+   "source": "m25",
+   "target": "m73",
+   "value": 2
+  },
+  {
+   "source": "m26",
+   "target": "m73",
+   "value": 12
+  },
+  {
+   "source": "m26",
+   "target": "m58",
+   "value": 2
+  },
+  {
+   "source": "m26",
+   "target": "m72",
+   "value": 2
+  },
+  {
+   "source": "m26",
+   "target": "m75",
+   "value": 2
+  },
+  {
+   "source": "m26",
+   "target": "m39",
+   "value": 4
+  },
+  {
+   "source": "m26",
+   "target": "m38",
+   "value": 4
+  },
+  {
+   "source": "m27",
+   "target": "m73",
+   "value": 10
+  },
+  {
+   "source": "m27",
+   "target": "m72",
+   "value": 6
+  },
+  {
+   "source": "m27",
+   "target": "m58",
+   "value": 4
+  },
+  {
+   "source": "m27",
+   "target": "m36",
+   "value": 4
+  },
+  {
+   "source": "m28",
+   "target": "m73",
+   "value": 4
+  },
+  {
+   "source": "m28",
+   "target": "m58",
+   "value": 2
+  },
+  {
+   "source": "m28",
+   "target": "m51",
+   "value": 2
+  },
+  {
+   "source": "m28",
+   "target": "m36",
+   "value": 5
+  },
+  {
+   "source": "m28",
+   "target": "m63",
+   "value": 2
+  },
+  {
+   "source": "m28",
+   "target": "m48",
+   "value": 2
+  },
+  {
+   "source": "m29",
+   "target": "m73",
+   "value": 16
+  },
+  {
+   "source": "m29",
+   "target": "m72",
+   "value": 8
+  },
+  {
+   "source": "m29",
+   "target": "m36",
+   "value": 2
+  },
+  {
+   "source": "m29",
+   "target": "m55",
+   "value": 2
+  },
+  {
+   "source": "m30",
+   "target": "m73",
+   "value": 6
+  },
+  {
+   "source": "m30",
+   "target": "m37",
+   "value": 10
+  },
+  {
+   "source": "m30",
+   "target": "m48",
+   "value": 4
+  },
+  {
+   "source": "m30",
+   "target": "m51",
+   "value": 4
+  },
+  {
+   "source": "m30",
+   "target": "m36",
+   "value": 4
+  },
+  {
+   "source": "m30",
+   "target": "m52",
+   "value": 2
+  },
+  {
+   "source": "m30",
+   "target": "m35",
+   "value": 3
+  },
+  {
+   "source": "m31",
+   "target": "m73",
+   "value": 2
+  },
+  {
+   "source": "m32",
+   "target": "m73",
+   "value": 2
+  },
+  {
+   "source": "m32",
+   "target": "m36",
+   "value": 4
+  },
+  {
+   "source": "m32",
+   "target": "m34",
+   "value": 24
+  },
+  {
+   "source": "m32",
+   "target": "m33",
+   "value": 6
+  },
+  {
+   "source": "m32",
+   "target": "m75",
+   "value": 2
+  },
+  {
+   "source": "m34",
+   "target": "m73",
+   "value": 42
+  },
+  {
+   "source": "m34",
+   "target": "m36",
+   "value": 14
+  },
+  {
+   "source": "m34",
+   "target": "m35",
+   "value": 4
+  },
+  {
+   "source": "m34",
+   "target": "m39",
+   "value": 2
+  },
+  {
+   "source": "m34",
+   "target": "m38",
+   "value": 2
+  },
+  {
+   "source": "m33",
+   "target": "m58",
+   "value": 2
+  },
+  {
+   "source": "m33",
+   "target": "m47",
+   "value": 13
+  },
+  {
+   "source": "m33",
+   "target": "m40",
+   "value": 2
+  },
+  {
+   "source": "m33",
+   "target": "m73",
+   "value": 2
+  },
+  {
+   "source": "m33",
+   "target": "m63",
+   "value": 4
+  },
+  {
+   "source": "m35",
+   "target": "m36",
+   "value": 9
+  },
+  {
+   "source": "m35",
+   "target": "m37",
+   "value": 3
+  },
+  {
+   "source": "m35",
+   "target": "m73",
+   "value": 4
+  },
+  {
+   "source": "m35",
+   "target": "m55",
+   "value": 2
+  },
+  {
+   "source": "m37",
+   "target": "m73",
+   "value": 11
+  },
+  {
+   "source": "m37",
+   "target": "m58",
+   "value": 8
+  },
+  {
+   "source": "m37",
+   "target": "m51",
+   "value": 2
+  },
+  {
+   "source": "m37",
+   "target": "m48",
+   "value": 2
+  },
+  {
+   "source": "m37",
+   "target": "m52",
+   "value": 2
+  },
+  {
+   "source": "m37",
+   "target": "m72",
+   "value": 2
+  },
+  {
+   "source": "m39",
+   "target": "m73",
+   "value": 4
+  },
+  {
+   "source": "m39",
+   "target": "m68",
+   "value": 2
+  },
+  {
+   "source": "m39",
+   "target": "m40",
+   "value": 14
+  },
+  {
+   "source": "m51",
+   "target": "m76",
+   "value": 4
+  },
+  {
+   "source": "m48",
+   "target": "m50",
+   "value": 10
+  },
+  {
+   "source": "m48",
+   "target": "m76",
+   "value": 5
+  },
+  {
+   "source": "m48",
+   "target": "m49",
+   "value": 8
+  },
+  {
+   "source": "m49",
+   "target": "m50",
+   "value": 6
+  },
+  {
+   "source": "m58",
+   "target": "m59",
+   "value": 2
+  },
+  {
+   "source": "m58",
+   "target": "m76",
+   "value": 2
+  },
+  {
+   "source": "m57",
+   "target": "m73",
+   "value": 2
+  },
+  {
+   "source": "m55",
+   "target": "m56",
+   "value": 42
+  },
+  {
+   "source": "m68",
+   "target": "m79",
+   "value": 4
+  },
+  {
+   "source": "m17",
+   "target": "m73",
+   "value": 7
+  },
+  {
+   "source": "m17",
+   "target": "m65",
+   "value": 2
+  },
+  {
+   "source": "m17",
+   "target": "m39",
+   "value": 2
+  },
+  {
+   "source": "m31",
+   "target": "m36",
+   "value": 2
+  },
+  {
+   "source": "m34",
+   "target": "m64",
+   "value": 2
+  },
+  {
+   "source": "m49",
+   "target": "m76",
+   "value": 3
+  },
+  {
+   "source": "m15",
+   "target": "m26",
+   "value": 2
+  },
+  {
+   "source": "m15",
+   "target": "m64",
+   "value": 2
+  },
+  {
+   "source": "m16",
+   "target": "m65",
+   "value": 2
+  },
+  {
+   "source": "m60",
+   "target": "m78",
+   "value": 15
+  },
+  {
+   "source": "m60",
+   "target": "m61",
+   "value": 5
+  },
+  {
+   "source": "m69",
+   "target": "m71",
+   "value": 15
+  },
+  {
+   "source": "m70",
+   "target": "m75",
+   "value": 2
+  },
+  {
+   "source": "m61",
+   "target": "m79",
+   "value": 5
+  },
+  {
+   "source": "m41",
+   "target": "m42",
+   "value": 40
+  },
+  {
+   "source": "m41",
+   "target": "m46",
+   "value": 5
+  },
+  {
+   "source": "m44",
+   "target": "m45",
+   "value": 6
+  },
+  {
+   "source": "m45",
+   "target": "m46",
+   "value": 2
+  },
+  {
+   "source": "m3",
+   "target": "m5",
+   "value": 13
+  },
+  {
+   "source": "m3",
+   "target": "m14",
+   "value": 21
+  },
+  {
+   "source": "m3",
+   "target": "m74",
+   "value": 4
+  },
+  {
+   "source": "m3",
+   "target": "m6",
+   "value": 3
+  },
+  {
+   "source": "m3",
+   "target": "m7",
+   "value": 10
+  },
+  {
+   "source": "m3",
+   "target": "m11",
+   "value": 27
+  },
+  {
+   "source": "m3",
+   "target": "m8",
+   "value": 3
+  },
+  {
+   "source": "m3",
+   "target": "m18",
+   "value": 8
+  },
+  {
+   "source": "m18",
+   "target": "m68",
+   "value": 5
+  },
+  {
+   "source": "m18",
+   "target": "m60",
+   "value": 2
+  },
+  {
+   "source": "m3",
+   "target": "m12",
+   "value": 5
+  },
+  {
+   "source": "m3",
+   "target": "m13",
+   "value": 11
+  },
+  {
+   "source": "m3",
+   "target": "m4",
+   "value": 4
+  },
+  {
+   "source": "m1",
+   "target": "m18",
+   "value": 2
+  },
+  {
+   "source": "m1",
+   "target": "m3",
+   "value": 4
+  },
+  {
+   "source": "m4",
+   "target": "m5",
+   "value": 6
+  },
+  {
+   "source": "m6",
+   "target": "m11",
+   "value": 12
+  },
+  {
+   "source": "m6",
+   "target": "m7",
+   "value": 7
+  },
+  {
+   "source": "m7",
+   "target": "m74",
+   "value": 3
+  },
+  {
+   "source": "m7",
+   "target": "m14",
+   "value": 2
+  },
+  {
+   "source": "m7",
+   "target": "m11",
+   "value": 6
+  },
+  {
+   "source": "m7",
+   "target": "m18",
+   "value": 12
+  },
+  {
+   "source": "m7",
+   "target": "m9",
+   "value": 2
+  },
+  {
+   "source": "m8",
+   "target": "m18",
+   "value": 2
+  },
+  {
+   "source": "m11",
+   "target": "m18",
+   "value": 4
+  },
+  {
+   "source": "m11",
+   "target": "m14",
+   "value": 3
+  },
+  {
+   "source": "m14",
+   "target": "m74",
+   "value": 5
+  },
+  {
+   "source": "m14",
+   "target": "m18",
+   "value": 4
+  }
+ ]
+}

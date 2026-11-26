@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constitutional Physics: a map of how rules and evidence meet an algorithm</title>
+<meta name="description" content="Concept diagram: an LLM proposes, deterministic gates decide, and both the unknown and the forbidden must be representable.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Constitutional Physics</h1>
+  <p class="lede">An LLM proposes; deterministic gates decide; the generator is never the judge. This map joins the data, the algorithms and the livable life they act on. Click any box.</p>
+  <span class="draft">DRAFT v0 · skeleton · candidate claims are marked, not verified</span>
+</header>
+
+<div class="controls">
+  <label><input type="checkbox" data-layer="zones" checked> Representability zones</label>
+  <label><input type="checkbox" data-layer="spine" checked> Spine</label>
+  <label><input type="checkbox" data-layer="track" checked> Track</label>
+  <label><input type="checkbox" data-layer="open" checked> Open questions</label>
+  <button id="clear-focus" hidden>Show everything</button>
+  <span class="legend" aria-label="Status legend">
+    <span><i style="background:#F3D794"></i>evidenced</span>
+    <span><i style="border:1.5px solid #F3D794"></i>candidate</span>
+    <span><i style="border:1.5px dashed #E77F63"></i>unverified</span>
+  </span>
+</div>
+
+<main class="stage">
+  <svg id="diagram" viewBox="0 0 1240 850" role="img" aria-labelledby="dtitle ddesc">
+    <title id="dtitle">Constitutional Physics concept diagram</title>
+    <desc id="ddesc">Data from state services passes through a federated pipeline into the Planning Case Graph. An LLM proposes frames, gates governed by a genotype of principles and vetoes decide, and the result reaches residents as an objection or legal form. Participation amends the genotype. A five-step spine and a four-part research track run beneath.</desc>
+  </svg>
+</main>
+
+<aside id="drawer" aria-label="Details"></aside>
+
+<section class="layer" id="sankey-layer">
+  <h2 id="sankey-title">Sankey layer</h2>
+  <p>Second layer of the map. Two tabs are scanned from the code (fields crossing the pipeline stages); the other two are an illustrative flow and a real seed from the P02 audit. Where a node matches a box in the diagram, click it to open that box's panel.</p>
+  <div class="tabs" id="sankey-tabs"></div>
+  <div id="sankey"></div>
+  <p class="note" id="sankey-note"></p>
+</section>
+
+<footer>Working draft for review. Sources are listed in each panel. Nothing here is a finding until its status says evidenced and its source is checked.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/diagram.js"></script>
+<script src="js/sankey-data.js"></script>
+<script src="data/lineage.js"></script>
+<script src="js/sankey.js"></script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+{
+ "id": "data-lineage",
+ "tab": "Data lineage",
+ "title": "Which fields cross between pipeline stages",
+ "illustrative": false,
+ "height": 560,
+ "note": "Real scan of RegenerativeSystem on 2026-11-26 12:08:06: 957 files read. A link's width is the number of cross-stage fields one stage writes and another reads, found by reading the code. Fields that only touch one stage (1552) and ambiguous names are left out; 68 back-flow edges are not drawn. Field names are matched by text, so treat counts as a map of coupling, not a proof of data flow.",
+ "nodes": [
+  {
+   "id": "ui",
+   "label": "Frontend / Request",
+   "group": "life",
+   "item": "A3"
+  },
+  {
+   "id": "api",
+   "label": "API Entry / State",
+   "group": "frame"
+  },
+  {
+   "id": "enrich",
+   "label": "Enrichment / Extraction",
+   "group": "data",
+   "item": "B1"
+  },
+  {
+   "id": "orch",
+   "label": "Pipeline Orchestrator",
+   "group": "frame"
+  },
+  {
+   "id": "s1",
+   "label": "Stage 1: Inquiry",
+   "group": "data"
+  },
+  {
+   "id": "s2",
+   "label": "Stage 2: Essential Processes",
+   "group": "data"
+  },
+  {
+   "id": "s3",
+   "label": "Stage 3: Brief",
+   "group": "data"
+  },
+  {
+   "id": "sense",
+   "label": "Sensing (PhyOS / Iatros)",
+   "group": "reason",
+   "item": "D5"
+  },
+  {
+   "id": "know",
+   "label": "Knowledge / VDK",
+   "group": "data"
+  },
+  {
+   "id": "pcg",
+   "label": "PCG (Shadow / Veto)",
+   "group": "data",
+   "item": "C1"
+  },
+  {
+   "id": "s4",
+   "label": "Stage 4: Governance Trinity",
+   "group": "reason",
+   "item": "D2"
+  },
+  {
+   "id": "s5",
+   "label": "Stage 5: Objection",
+   "group": "life",
+   "item": "E1"
+  },
+  {
+   "id": "ui_out",
+   "label": "UI Display (sink)",
+   "group": "life"
+  }
+ ],
+ "links": [
+  {
+   "source": "ui",
+   "target": "s5",
+   "value": 255
+  },
+  {
+   "source": "ui",
+   "target": "api",
+   "value": 79
+  },
+  {
+   "source": "ui",
+   "target": "s4",
+   "value": 235
+  },
+  {
+   "source": "ui",
+   "target": "pcg",
+   "value": 108
+  },
+  {
+   "source": "ui",
+   "target": "enrich",
+   "value": 80
+  },
+  {
+   "source": "ui",
+   "target": "sense",
+   "value": 9
+  },
+  {
+   "source": "ui",
+   "target": "s3",
+   "value": 5
+  },
+  {
+   "source": "ui",
+   "target": "orch",
+   "value": 14
+  },
+  {
+   "source": "ui",
+   "target": "s2",
+   "value": 15
+  },
+  {
+   "source": "ui",
+   "target": "s1",
+   "value": 3
+  },
+  {
+   "source": "ui",
+   "target": "know",
+   "value": 6
+  },
+  {
+   "source": "api",
+   "target": "s5",
+   "value": 18
+  },
+  {
+   "source": "api",
+   "target": "s4",
+   "value": 37
+  },
+  {
+   "source": "api",
+   "target": "ui_out",
+   "value": 23
+  },
+  {
+   "source": "api",
+   "target": "pcg",
+   "value": 17
+  },
+  {
+   "source": "api",
+   "target": "enrich",
+   "value": 1
+  },
+  {
+   "source": "enrich",
+   "target": "ui_out",
+   "value": 166
+  },
+  {
+   "source": "enrich",
+   "target": "s4",
+   "value": 17
+  },
+  {
+   "source": "enrich",
+   "target": "s5",
+   "value": 40
+  },
+  {
+   "source": "enrich",
+   "target": "pcg",
+   "value": 13
+  },
+  {
+   "source": "enrich",
+   "target": "know",
+   "value": 1
+  },
+  {
+   "source": "enrich",
+   "target": "sense",
+   "value": 1
+  },
+  {
+   "source": "orch",
+   "target": "s3",
+   "value": 5
+  },
+  {
+   "source": "orch",
+   "target": "ui_out",
+   "value": 8
+  },
+  {
+   "source": "orch",
+   "target": "s1",
+   "value": 4
+  },
+  {
+   "source": "orch",
+   "target": "s2",
+   "value": 3
+  },
+  {
+   "source": "s1",
+   "target": "ui_out",
+   "value": 2
+  },
+  {
+   "source": "s1",
+   "target": "pcg",
+   "value": 1
+  },
+  {
+   "source": "s1",
+   "target": "s2",
+   "value": 2
+  },
+  {
+   "source": "s2",
+   "target": "ui_out",
+   "value": 5
+  },
+  {
+   "source": "s3",
+   "target": "sense",
+   "value": 2
+  },
+  {
+   "source": "s3",
+   "target": "know",
+   "value": 1
+  },
+  {
+   "source": "s3",
+   "target": "s4",
+   "value": 1
+  },
+  {
+   "source": "sense",
+   "target": "s4",
+   "value": 27
+  },
+  {
+   "source": "sense",
+   "target": "know",
+   "value": 4
+  },
+  {
+   "source": "sense",
+   "target": "ui_out",
+   "value": 2
+  },
+  {
+   "source": "sense",
+   "target": "pcg",
+   "value": 4
+  },
+  {
+   "source": "sense",
+   "target": "s5",
+   "value": 1
+  },
+  {
+   "source": "know",
+   "target": "s4",
+   "value": 24
+  },
+  {
+   "source": "know",
+   "target": "ui_out",
+   "value": 2
+  },
+  {
+   "source": "know",
+   "target": "pcg",
+   "value": 3
+  },
+  {
+   "source": "pcg",
+   "target": "s4",
+   "value": 27
+  },
+  {
+   "source": "pcg",
+   "target": "s5",
+   "value": 41
+  },
+  {
+   "source": "pcg",
+   "target": "ui_out",
+   "value": 38
+  },
+  {
+   "source": "s4",
+   "target": "s5",
+   "value": 25
+  },
+  {
+   "source": "s4",
+   "target": "ui_out",
+   "value": 70
+  },
+  {
+   "source": "s5",
+   "target": "ui_out",
+   "value": 22
+  }
+ ]
+}
