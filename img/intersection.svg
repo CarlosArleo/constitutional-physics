@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="420" height="270" role="img" aria-labelledby="t d">
+  <title id="t">The admissible region</title>
+  <desc id="d">Two overlapping circles, natural law and social law. The overlap is the admissible region, marked with the intersection symbol. Four further classes are listed below.</desc>
+  <style>
+    .ink { fill: #121211; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mute { fill: #55554f; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .ring { fill: none; stroke: #121211; stroke-width: 1.4; }
+    .a { fill: #121211; fill-opacity: .06; }
+    .lens { fill: #f6d33c; stroke: #121211; stroke-width: 1.4; }
+    .sym { fill: none; stroke: #121211; stroke-width: 3.2; stroke-linecap: round; }
+    .lead { stroke: #121211; stroke-width: 1; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #f1f0ec; } .mute { fill: #c3c2b8; } .ring { stroke: #f1f0ec; } .a { fill: #f1f0ec; fill-opacity: .08; }
+      .lens { fill: #d9b91f; stroke: #f1f0ec; } .sym { stroke: #121211; } .lead { stroke: #f1f0ec; }
+    }
+  </style>
+  <defs><clipPath id="ca"><circle cx="165" cy="105" r="78"/></clipPath></defs>
+  <circle class="a" cx="165" cy="105" r="78"/>
+  <circle class="a" cx="255" cy="105" r="78"/>
+  <circle class="lens" cx="255" cy="105" r="78" clip-path="url(#ca)"/>
+  <circle class="ring" cx="165" cy="105" r="78"/>
+  <circle class="ring" cx="255" cy="105" r="78"/>
+  <path class="sym" d="M199 122V98a11 11 0 0 1 22 0V122"/>
+  <text class="ink" x="132" y="100" text-anchor="middle" font-size="15" font-weight="600">NL</text>
+  <text class="mute" x="132" y="117" text-anchor="middle" font-size="10">natural law</text>
+  <text class="ink" x="288" y="100" text-anchor="middle" font-size="15" font-weight="600">SL</text>
+  <text class="mute" x="288" y="117" text-anchor="middle" font-size="10">social law</text>
+  <path class="lead" d="M210 166V186"/>
+  <text class="ink" x="210" y="200" text-anchor="middle" font-size="11" font-weight="600">admissible region</text>
+  <text class="ink" x="210" y="231" text-anchor="middle" font-size="13">RH = NL ∩ SL ∩ TJ ∩ DA ∩ GC ∩ IFA</text>
+  <text class="mute" x="210" y="248" text-anchor="middle" font-size="9.5">temporal justice · distributed authority</text>
+  <text class="mute" x="210" y="262" text-anchor="middle" font-size="9.5">generative conflict · implementation feasibility</text>
+</svg>

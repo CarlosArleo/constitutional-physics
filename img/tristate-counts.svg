@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 232" width="460" height="232" role="img" aria-labelledby="t d">
+  <title id="t">What the cohort recorded for two layers</title>
+  <desc id="d">Of 652 sites, the coal layer recorded 28 true and 624 false with no errors. In the old v6 record the flood layer showed 574 sites as Zone 1 assumed and 78 as other; a repaired query later determined all 652.</desc>
+  <style>
+    .ink { fill: #121211; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mute { fill: #55554f; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .t { fill: #1b9d6e; } .f { fill: #121211; fill-opacity: .18; } .u { fill: #eb6834; } .o { fill: #121211; fill-opacity: .18; }
+    .edge { stroke: #121211; stroke-opacity: .4; stroke-width: 1; fill: none; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #f1f0ec; } .mute { fill: #c3c2b8; } .f, .o { fill: #f1f0ec; fill-opacity: .22; } .edge { stroke: #f1f0ec; } .t { fill: #199e70; } .u { fill: #d95926; } }
+  </style>
+  <text class="ink" x="8" y="22" font-size="13" font-weight="600">Coal layer</text>
+  <text class="mute" x="8" y="36" font-size="10.5">652 sites, a benchmark passed before any site could be FALSE</text>
+  <rect class="t" x="8" y="46" width="12.9" height="26"/>
+  <rect class="f" x="20.9" y="46" width="287.1" height="26"/>
+  <rect class="edge" x="8" y="46" width="300" height="26"/>
+  <text class="ink" x="316" y="56" font-size="11" font-weight="600">TRUE 28</text>
+  <text class="ink" x="316" y="70" font-size="11">FALSE 624</text>
+  <text class="mute" x="8" y="88" font-size="10.5">ERROR: none recorded. The state exists so a failed query is never filed as FALSE.</text>
+
+  <text class="ink" x="8" y="122" font-size="13" font-weight="600">Flood zone, v6 record</text>
+  <text class="mute" x="8" y="136" font-size="10.5">652 sites, before the repair: one value returned per site</text>
+  <rect class="u" x="8" y="146" width="264.1" height="26"/>
+  <rect class="o" x="272.1" y="146" width="35.9" height="26"/>
+  <rect class="edge" x="8" y="146" width="300" height="26"/>
+  <text class="ink" x="316" y="156" font-size="11" font-weight="600">Zone 1, assumed 574</text>
+  <text class="ink" x="316" y="170" font-size="11">other 78</text>
+  <text class="mute" x="8" y="190" font-size="10.5">88.0% carry a value the pipeline itself labels as assumed.</text>
+  <text class="mute" x="8" y="205" font-size="10.5">Repaired later: all 652 determined (600 Zone 1, 20 Zone 2, 32 Zone 3a).</text>
+  <text class="mute" x="8" y="224" font-size="9.5">Counts from paper P02 and the canonical numbers file.</text>
+</svg>

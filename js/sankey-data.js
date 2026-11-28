@@ -13,7 +13,7 @@ window.SANKEY_DATASETS = [
       { id: 'sites', label: 'Contested sites', group: 'data' },
       { id: 'pipe', label: 'Pipeline', group: 'data' },
       { id: 'known', label: 'True / false', group: 'data' },
-      { id: 'unk', label: 'Unknown (kept)', group: 'life' },
+      { id: 'unk', label: 'Unknown (kept)', group: 'data' },
       { id: 'pcg', label: 'PCG', group: 'data' },
       { id: 'llm', label: 'Proposals', group: 'reason' },
       { id: 'gates', label: 'Gates', group: 'reason' },
@@ -44,13 +44,13 @@ window.SANKEY_DATASETS = [
     tab: 'Evidence seed: 652 sites',
     title: 'What the cohort recorded for two layers',
     illustrative: false,
-    note: 'Real counts from P02 draft_v3 (coal: 28 TRUE, 624 FALSE, 0 ERROR; flood: 574 of 652 Zone 1 assumed). The coal ERROR branch is zero, so it cannot be drawn: that absence is itself the point of tri-state typing. Evidence tags E-37, E-38, E-40, E-57.',
+    note: 'Real counts from P02 draft_v3 (coal: 28 TRUE, 624 FALSE, 0 ERROR; flood, in the old v6 record: 574 of 652 Zone 1 assumed; a repaired query later determined all 652: 600 Zone 1, 20 Zone 2, 32 Zone 3a). The coal ERROR branch is zero, so it cannot be drawn: that absence is itself the point of tri-state typing. Evidence tags E-37, E-38, E-40, E-57.',
     nodes: [
       { id: 'coal', label: 'Coal run: 652 sites', group: 'data' },
       { id: 'coalT', label: 'Coal TRUE: 28', group: 'data' },
       { id: 'coalF', label: 'Coal FALSE: 624', group: 'data' },
-      { id: 'flood', label: 'Flood run: 652 sites', group: 'data' },
-      { id: 'floodA', label: 'Zone 1 assumed: 574', group: 'life' },
+      { id: 'flood', label: 'Flood, v6 record: 652 sites', group: 'data' },
+      { id: 'floodA', label: 'Zone 1 assumed (v6): 574', group: 'frame' },
       { id: 'floodO', label: 'Other: 78', group: 'data' }
     ],
     links: [
