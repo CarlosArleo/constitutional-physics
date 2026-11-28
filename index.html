@@ -36,9 +36,9 @@
 
 <section class="flows" id="flows">
   <div class="flows-in">
-    <div class="eyebrow">Second layer</div>
-    <h2>Flows</h2>
-    <p class="intro">Four tabs are scanned from the code; one is an illustration and one a seed of real counts from the planning audit. Where a node matches a node on the map, select it to open that node.</p>
+    <div class="eyebrow" id="flows-eyebrow">Second layer</div>
+    <h2 id="flows-title">Flows</h2>
+    <p class="intro" id="flows-intro">The first tab is a seed of real counts from the planning audit. The other tabs are a technical appendix: an illustration, and four views scanned from the code. They show how the software is wired, not how data flows. Where a node matches a node on the map, select it to open that node.</p>
     <div class="card sk-card">
       <div class="tabs" id="sankey-tabs" role="tablist"></div>
       <div class="sk-head"><h3 id="sankey-title"></h3><div class="legend" id="sankey-legend"></div></div>
@@ -57,6 +57,7 @@
 <script src="js/content-full.js"></script>
 <script src="js/graph.js"></script>
 <script src="js/sankey-data.js"></script>
+<script src="js/sankey-appendix.js"></script>
 <script src="data/lineage.js"></script>
 <script src="js/sankey.js"></script>
 </body>

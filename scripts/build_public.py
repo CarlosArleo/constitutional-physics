@@ -4,8 +4,8 @@
     python scripts/build_public.py --mode anon --out <folder>   # for the anonymised conference abstract
     python scripts/build_public.py --mode full --out <folder>   # after review: all links, publications and tools
 
-The anonymous build leaves out js/content-full.js (named works, links, tools) and its script tag, rewrites two
-details that name the source repository, then scans every text file for identifying terms and ABORTS if any is found.
+The anonymous build leaves out js/content-full.js (named works, links, tools), the Sankey appendix (js/sankey-appendix.js and
+data/lineage.js, which show how the software is wired) and their script tags, then scans every text file for identifying terms and ABORTS if any is found.
 Files already in <folder> are replaced, except .vercel (the deployment link) and .gitignore.
 Deploying stays a separate, deliberate step: run `vercel deploy` from <folder>.
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 FILES = ["index.html", "vercel.json", "og.png"]
-FULL_ONLY = ["js/content-full.js"]
+FULL_ONLY = ["js/content-full.js", "js/sankey-appendix.js"]
 # terms that must not appear anywhere in an anonymous build
 IDENT = re.compile(r"arleo|localis|carlosarleo|c\.arleo|newcastle|zenodo|yourplanningvoice|epistemic-atlas|substack|"
                    r"researchonresearch|doi\.org/10\.5281|carrington|mowbray|lapwing|aitiopoie|regenerativesystem|"
@@ -38,18 +38,17 @@ def main():
         shutil.copy2(HERE / f, out / f)
     for d in ("css", "js", "img"):
         shutil.copytree(HERE / d, out / d)
-    (out / "data").mkdir()
-    shutil.copy2(HERE / "data" / "lineage.js", out / "data" / "lineage.js")
+    if a.mode == "full":
+        (out / "data").mkdir()
+        shutil.copy2(HERE / "data" / "lineage.js", out / "data" / "lineage.js")
 
     if a.mode == "anon":
         for f in FULL_ONLY:
             (out / f).unlink(missing_ok=True)
         html = (out / "index.html").read_text(encoding="utf-8")
-        html = re.sub(r'\s*<script src="js/content-full\.js"></script>', "", html)
+        for tag in (r'js/content-full\.js', r'js/sankey-appendix\.js', r'data/lineage\.js'):
+            html = re.sub(r'\s*<script src="' + tag + r'"></script>', "", html)
         (out / "index.html").write_text(html, encoding="utf-8")
-        # the scan notes name the source repository
-        lj = out / "data" / "lineage.js"
-        lj.write_text(lj.read_text(encoding="utf-8").replace("RegenerativeSystem", "the pipeline repository"), encoding="utf-8")
 
     hits = []
     if a.mode == "anon":

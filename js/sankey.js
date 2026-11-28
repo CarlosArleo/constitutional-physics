@@ -59,10 +59,17 @@
 
   function addTab(ds, first) {
     const b = document.createElement('button');
-    b.textContent = ds.tab; b.setAttribute('role', 'tab');
+    b.textContent = ds.id === 'evidence' ? ds.tab : 'Appendix: ' + ds.tab; b.setAttribute('role', 'tab');
     b.addEventListener('click', () => { tabsEl.querySelectorAll('button').forEach((x) => x.classList.remove('active')); b.classList.add('active'); render(ds); });
     if (first) b.classList.add('active');
     tabsEl.appendChild(b);
+  }
+  if (window.SANKEY_DATASETS.length === 1) {
+    tabsEl.hidden = true;
+    const set = (id, text) => { const e = document.getElementById(id); if (e) e.textContent = text; };
+    set('flows-eyebrow', 'Evidence');
+    set('flows-title', 'What the cohort recorded');
+    set('flows-intro', 'Counts from the planning audit for two data layers, from the old v6 record. Select a node that matches the map to open its card.');
   }
   window.SANKEY_DATASETS.forEach((ds, i) => addTab(ds, i === 0));
   render(window.SANKEY_DATASETS[0]);

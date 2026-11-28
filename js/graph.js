@@ -394,7 +394,7 @@
     groups.forEach(([type, label]) => list.appendChild(acc(glyphIcon(type), label, (b) => listOf(byType(type).filter((id) => !nodes[id].group), b), false)));
     if (C.links && C.links.length) list.appendChild(acc(ICON.reading, 'Prior work', (b) => linkList(C.links, b), false));
     const fl = h('a', 'acc-link'); fl.href = '#flows';
-    fl.innerHTML = '<span class="acc-ic">' + ICON.reading + '</span><span class="acc-label">Flows (Sankey)</span><span class="acc-sign arrow">↓</span>';
+    fl.innerHTML = '<span class="acc-ic">' + ICON.reading + '</span><span class="acc-label">Evidence counts</span><span class="acc-sign arrow">↓</span>';
     list.appendChild(fl);
     body.appendChild(list); c.appendChild(body);
     return c;

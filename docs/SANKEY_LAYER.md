@@ -1,3 +1,5 @@
+> **Update.** The public (anonymous) site ships only the first dataset, the real counts from the planning audit, shown as a single chart. The illustration and the four scanned code views are a technical appendix in the full build only (`js/sankey-appendix.js`, `data/lineage.js`). Reason: the code views show how the software is wired, not how data flows, and the illustration used invented values. A better chart is planned: a strip of the 70 layers sorted by how often each answered, once the latest national run's per-layer counts are located.
+
 # Sankey layer
 
 Four tabs, in `js/sankey-data.js` (hand-written) and `data/lineage.js` (generated).
