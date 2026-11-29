@@ -59,7 +59,7 @@
 
   function addTab(ds, first) {
     const b = document.createElement('button');
-    b.textContent = ds.id === 'evidence' ? ds.tab : 'Appendix: ' + ds.tab; b.setAttribute('role', 'tab');
+    b.textContent = ds.tab; b.setAttribute('role', 'tab');
     b.addEventListener('click', () => { tabsEl.querySelectorAll('button').forEach((x) => x.classList.remove('active')); b.classList.add('active'); render(ds); });
     if (first) b.classList.add('active');
     tabsEl.appendChild(b);
