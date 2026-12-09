@@ -4,7 +4,7 @@
   const C = window.CP;
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.getElementById('graph');
-  const W = 920, H = 790;
+  const W = 920, H = 880;
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   const root = document.documentElement;
 
@@ -27,7 +27,8 @@
     'tri-data': [155, 50], 'tri-algo': [605, 50], 'tri-life': [830, 50],
     T1: [155, 565], T2: [380, 565], T3: [605, 565], T4: [830, 565],
     S1: [100, 650], S2: [285, 650], S3: [470, 650], S4: [655, 650], S5: [840, 650],
-    rh: [502, 50], facade: [75, 492], H1: [255, 735], H2: [470, 735], H3: [685, 735]
+    rh: [502, 50], facade: [75, 492], H1: [255, 735], H2: [470, 735], H3: [685, 735],
+    theory: [255, 825], methods: [470, 825], norm: [685, 825]
   };
   const REGIONS = [
     { id: 'zoneA', x: 24, y: 104, w: 432, h: 350, label: C.zones[0].title },
@@ -43,7 +44,7 @@
   }
   C.nodes.forEach((n) => {
     if (n.id === 'thesis') add('thesis', 'star', 'Candidate thesis', 'Index', { status: 'candidate' });
-    else add(n.id, n.band === 'concept' ? 'concept' : n.band === 'horizon' ? 'horizon' : TYPE_BY_KIND[n.kind], n.title, n.sub, { shape: n.shape, group: n.band === 'triad', open: n.open, status: n.status || (C.items[n.id] || {}).status });
+    else add(n.id, n.band === 'concept' ? 'concept' : n.band === 'horizon' ? 'horizon' : TYPE_BY_KIND[n.kind], n.title, n.sub, { shape: n.shape, thread: !!n.thread, group: n.band === 'triad', open: n.open, status: n.status || (C.items[n.id] || {}).status });
   });
   C.spine.forEach((s, i) => add(s.id, 'hex', s.title.replace(/^\d+\s*/, ''), s.sub, { num: i + 1 }));
   C.track.forEach((t) => add(t.id, 'square', t.title, t.sub));
@@ -128,7 +129,7 @@
   }
   Object.values(nodes).forEach((n) => {
     const it = C.items[n.id];
-    const g = el('g', { class: 'node st-' + (n.status || 'none'), tabindex: 0, role: 'button', 'data-id': n.id, 'aria-label': (it && it.title) || n.title }, gNodes);
+    const g = el('g', { class: 'node st-' + (n.status || 'none') + (n.thread ? ' th' : ''), tabindex: 0, role: 'button', 'data-id': n.id, 'aria-label': (it && it.title) || n.title }, gNodes);
     el('circle', { r: 30, class: 'hit' }, g);
     drawGlyph(g, n, n.group ? 1.35 : 1);
     if (C.arch && C.arch[n.id]) {
@@ -388,6 +389,7 @@
     body.appendChild(fm);
     body.appendChild(h('p', 'formula-cap', 'Natural law and social law at the same time. Admissible means inside the intersection: not a balance of the two.'));
     body.appendChild(h('p', '', 'A map of the data, the algorithms and the liveable life they act on. Select any node and the map reorganises around it.'));
+    body.appendChild(h('p', '', 'One thread runs through all of it: missing data and accountability in planning. Switch on The thread, top right, to see it alone.'));
     const t = h('button', 'linklike', 'Read the candidate thesis'); t.addEventListener('click', () => select('thesis')); body.appendChild(t);
     const groups = [['circle', 'Data'], ['triangle', 'Algorithms'], ['diamond', 'Liveable life'], ['concept', 'Concepts'], ['horizon', 'Horizon'], ['square', 'Papers'], ['hex', 'Spine']];
     const list = h('div', 'accs');
@@ -468,6 +470,9 @@
   })();
   keyBtn.addEventListener('click', (e) => { e.stopPropagation(); const o = keyCard.hidden; keyCard.hidden = !o; keyBtn.setAttribute('aria-expanded', String(o)); });
   document.addEventListener('click', (e) => { if (!keyCard.contains(e.target) && e.target !== keyBtn) { keyCard.hidden = true; keyBtn.setAttribute('aria-expanded', 'false'); } });
+  const threadBtn = document.getElementById('thread-btn');
+  threadBtn.addEventListener('click', () => { const on = !svg.classList.contains('thread-on'); svg.classList.toggle('thread-on', on); threadBtn.setAttribute('aria-pressed', String(on)); });
+  if (new URLSearchParams(location.search).get('thread') === '1') threadBtn.click();
   const archBtn = document.getElementById('arch-btn');
   const pathBtn = document.getElementById('path-btn');
   archBtn.addEventListener('click', () => { const on = !svg.classList.contains('arch-on'); svg.classList.toggle('arch-on', on); archBtn.setAttribute('aria-pressed', String(on)); pathBtn.hidden = !on; });

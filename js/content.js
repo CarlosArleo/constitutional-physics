@@ -18,21 +18,21 @@ window.CP = (function () {
     { id: 'thesis',    kind: 'frame',  x: 40,  y: 118, w: 1160, h: 62, title: '', sub: '', band: 'thesis' },
 
     /* world */
-    { id: 'A1', kind: 'data', x: 40,  y: 250, w: 150, h: 70, title: 'Data services', sub: '70 layers per site', status: 'evidenced', open: true },
-    { id: 'A2', kind: 'data', x: 40,  y: 340, w: 150, h: 70, title: 'Contested sites', sub: '652 sites in England', status: 'evidenced' },
-    { id: 'A3', kind: 'life', x: 40,  y: 430, w: 150, h: 70, title: 'Residents', sub: 'a 21-day window', status: 'candidate', open: true },
+    { id: 'A1', thread: true, kind: 'data', x: 40,  y: 250, w: 150, h: 70, title: 'Data services', sub: '70 layers per site', status: 'evidenced', open: true },
+    { id: 'A2', thread: true, kind: 'data', x: 40,  y: 340, w: 150, h: 70, title: 'Contested sites', sub: '652 sites in England', status: 'evidenced' },
+    { id: 'A3', thread: true, kind: 'life', x: 40,  y: 430, w: 150, h: 70, title: 'Residents', sub: 'a 21-day window', status: 'candidate', open: true },
 
     /* instrument */
     { id: 'B1', kind: 'data', x: 230, y: 290, w: 170, h: 70, title: 'Federated pipeline', sub: 'enriches each site', status: 'evidenced' },
-    { id: 'B2', kind: 'data', x: 230, y: 390, w: 170, h: 70, title: 'Tri-state typing', sub: 'true, false, unknown', status: 'evidenced', open: true },
+    { id: 'B2', thread: true, kind: 'data', x: 230, y: 390, w: 170, h: 70, title: 'Tri-state typing', sub: 'true, false, unknown', status: 'evidenced', open: true },
 
     /* graph */
     { id: 'C1', kind: 'data', x: 440, y: 290, w: 170, h: 70, title: 'PCG', sub: 'facts with provenance', status: 'evidenced', open: true },
-    { id: 'C2', kind: 'data', x: 440, y: 390, w: 170, h: 70, title: 'Evidence path rule', sub: 'no proof, no fact', status: 'evidenced' },
+    { id: 'C2', thread: true, kind: 'data', x: 440, y: 390, w: 170, h: 70, title: 'Evidence path rule', sub: 'no proof, no fact', status: 'evidenced' },
 
     /* constitutional physics / FBPR */
     { id: 'D1', kind: 'reason', x: 670,  y: 270, w: 150, h: 70, title: 'LLM proposes', sub: 'variation operator', status: 'evidenced' },
-    { id: 'D2', kind: 'reason', x: 860,  y: 270, w: 160, h: 70, title: 'Gates decide', sub: 'all must pass', shape: 'intersect', status: 'evidenced', open: true },
+    { id: 'D2', thread: true, kind: 'reason', x: 860,  y: 270, w: 160, h: 70, title: 'Gates decide', sub: 'all must pass', shape: 'intersect', status: 'evidenced', open: true },
     { id: 'D3', kind: 'life',   x: 1060, y: 270, w: 140, h: 70, title: 'Phenotype', sub: 'governance frame', status: 'candidate' },
     { id: 'D5', kind: 'reason', x: 670,  y: 400, w: 150, h: 70, title: 'PhyOS / IatrOS', sub: 'constitutional halt', status: 'evidenced' },
     { id: 'D4', kind: 'reason', x: 860,  y: 400, w: 160, h: 70, title: 'Genotype', sub: 'principles, vetoes', status: 'evidenced', open: true },
@@ -43,8 +43,11 @@ window.CP = (function () {
     { id: 'F1', kind: 'reason', x: 0, y: 0, w: 0, h: 0, title: 'Frame', sub: 'slots, not prose', status: 'evidenced', open: true },
 
     /* the intersection claim, the facade problem, and the horizon (near, medium, long term) */
-    { id: 'lat',    kind: 'frame', x: 0, y: 0, w: 0, h: 0, title: 'Two latent spaces', sub: 'the abstract', band: 'concept', focus: ['D1','A1','A2','B1','B2','C1','C2','D2','rh','H1'] },
-    { id: 'rh',     kind: 'frame', x: 0, y: 0, w: 0, h: 0, title: 'NL ∩ SL', sub: 'relational health', band: 'concept', shape: 'intersect', focus: ['D2','fit','gini','D4','C2','gen','facade'] },
+    { id: 'lat', thread: true,    kind: 'frame', x: 0, y: 0, w: 0, h: 0, title: 'Two latent spaces', sub: 'the abstract', band: 'concept', focus: ['D1','A1','A2','B1','B2','C1','C2','D2','rh','H1'] },
+    { id: 'theory',  kind: 'frame', x: 0, y: 0, w: 0, h: 0, title: 'Theory and concepts', sub: 'what the thread rests on', band: 'concept', thread: true, focus: ['lat','A1','B2','E1','E2'] },
+    { id: 'methods', kind: 'frame', x: 0, y: 0, w: 0, h: 0, title: 'Research design', sub: 'three strands, four questions', band: 'concept', thread: true, focus: ['A1','A2','B2','D2','E2'] },
+    { id: 'norm',    kind: 'frame', x: 0, y: 0, w: 0, h: 0, title: 'Whose law?', sub: 'a research question', band: 'concept', thread: true, focus: ['rh','D2','A3','E1','E2'] },
+    { id: 'rh', thread: true,     kind: 'frame', x: 0, y: 0, w: 0, h: 0, title: 'NL ∩ SL', sub: 'relational health', band: 'concept', shape: 'intersect', focus: ['D2','fit','gini','D4','C2','gen','facade'] },
     { id: 'facade', kind: 'frame', x: 0, y: 0, w: 0, h: 0, title: 'Constitutional facade', sub: 'stated, not enforced', band: 'concept', focus: ['D1','D2','fit','B2','stack','rh'] },
     { id: 'H1',     kind: 'frame', x: 0, y: 0, w: 0, h: 0, title: 'Near term', sub: 'prove the instrument', band: 'horizon', focus: ['B1','B2','C1','fit','mut','D2','D5','A1','A2','E2'] },
     { id: 'H2',     kind: 'frame', x: 0, y: 0, w: 0, h: 0, title: 'Medium term', sub: 'a second domain', band: 'horizon', focus: ['gen','C1','D4','F1','E1','A1'] },
@@ -59,8 +62,8 @@ window.CP = (function () {
     { id: 'gen',   kind: 'frame', x: 0, y: 0, w: 0, h: 0, title: 'Generalisation', sub: 'core and domain pack', band: 'concept', focus: ['C1','C2','D1','D2','D4','F1','E1','E2','A1','D5','rh','H2','H3'] },
 
     /* outputs and participation */
-    { id: 'E1', kind: 'life', x: 1060, y: 400, w: 140, h: 70, title: 'Objection', sub: 'or legal form', status: 'evidenced' },
-    { id: 'E2', kind: 'life', x: 1060, y: 530, w: 140, h: 70, title: 'Participation', sub: 'contest and amend', status: 'candidate', open: true }
+    { id: 'E1', thread: true, kind: 'life', x: 1060, y: 400, w: 140, h: 70, title: 'Objection', sub: 'or legal form', status: 'evidenced' },
+    { id: 'E2', thread: true, kind: 'life', x: 1060, y: 530, w: 140, h: 70, title: 'Participation', sub: 'contest and amend', status: 'candidate', open: true }
   ];
 
   /* arrows as explicit paths so nothing crosses a box */
@@ -651,7 +654,8 @@ window.CP = (function () {
         "Is NL ∩ SL a claim about the solution space (it is non-empty and small), or a definition of admissibility? The proposal needs one clear reading.",
         "Show the region is non-empty and say what shape it has. The 2025 report lists this as formal work: non-emptiness, topology, bifurcation points, decidability, a threshold sweep.",
         "Where in the code is one explicit intersection test? The PCG admission gate is the closest: see Gates decide.",
-        "Keep the abbreviations consistent: NL is natural (physical) law and SL is social law."
+        "Keep the abbreviations consistent: NL is natural (physical) law and SL is social law.",
+        "Who defines NL and SL, and can the people a constraint binds revise it? Treated as a research question on the Whose law? card, not assumed."
       ],
       "sources": [
         "constitutions/regenerative.md, Preamble: Relational Health",
@@ -666,7 +670,8 @@ window.CP = (function () {
         "facade",
         "D4",
         "gini",
-        "lat"
+        "lat",
+        "norm"
       ],
       "widget": "balance"
     },
@@ -891,11 +896,12 @@ window.CP = (function () {
           "items": [
             "Where does a governance system's second latent space sit: in which services, formats and routines do unobserved data conditions arise?",
             "How do ideas of authority, oversight and accountability change when a decision rests on conditions its users cannot see?",
-            "What representations (rules, interfaces, participatory practices) make missing data visible and contestable to the people it affects?"
+            "What representations (rules, interfaces, participatory practices) make missing data visible and contestable to the people it affects?",
+            "Who decides what counts as natural and social law in an algorithmic planning decision, whose liveable life do those definitions protect, and what makes them contestable by the people they leave out? (See Whose law?)"
           ]
         },
         {
-          "h": "Approach, to develop with supervisors",
+          "h": "Approach: see Research design",
           "items": [
             "Repeat the audit over time, logging how and where public services fail.",
             "Use the validation architecture as a probe, testing how decision tools represent absence.",
@@ -934,7 +940,189 @@ window.CP = (function () {
         "C1",
         "rh",
         "H1",
-        "thesis"
+        "thesis",
+        "theory",
+        "methods",
+        "norm"
+      ]
+    },
+
+    theory: {
+      "kind": "frame",
+      "title": "Theory and concepts",
+      "status": "candidate",
+      "summary": "The thread needs concepts, not only a system. This card sets out the ideas the project would borrow and what it would add. It is a reading plan to develop with supervisors, not a literature review.",
+      "sections": [
+        {
+          "h": "The question the concepts must answer",
+          "body": "When an algorithmic decision rests on data that is missing, whose knowledge is absent, who can see the absence, and who can contest it?"
+        },
+        {
+          "h": "Concepts the thread draws on",
+          "items": [
+            "Infrastructure is invisible until it breaks. Star (1999) and Bowker and Star (1999) show how infrastructures disappear into routine and become visible at breakdown. A failed data service is that moment: the second latent space seen as a fault.",
+            "Legibility. Scott (1998) argues that states simplify what they govern so that they can see it. Planning data is such a simplification. The question is what it leaves out and who bears the cost.",
+            "Ignorance as made. Proctor and Schiebinger (2008) treat ignorance as produced, not only as not yet known. This asks whether a gap in planning data is an accident, a saving or a policy.",
+            "Attributes and the aperture. Amoore (2020) argues that algorithms act on attributes drawn from data, and that the ethical question lies in how those attributes are formed and what cannot be taken in. The second latent space is the part of that aperture closed before any model sees the data.",
+            "Transparency is not accountability. Ananny and Crawford (2018) argue that seeing a system does not let you hold it to account. This project adds a case where the thing to be seen is an absence.",
+            "Who is counted. Fricker (2007) on epistemic injustice and Taylor (2017) on data justice give the route to the equity question: who is not heard, and who is not counted."
+          ]
+        },
+        {
+          "h": "What the project would add",
+          "body": "A case where absence is measured, not argued: 652 sites, 70 data layers, failures logged with dates. And a technical idea, recording failure as unknown, that can be tested against these concepts instead of assumed to satisfy them."
+        },
+        {
+          "h": "Is 'latent space' the right term outside machine learning?",
+          "body": "Candidates are the unobserved conditions, the second space, or the older idea of infrastructural inversion (Bowker, 1994). Keep 'latent space' only if it does work the others do not: the conditions are hidden, they shape the output, and they could in principle be recovered. A question for supervisors."
+        },
+        {
+          "h": "References, to check before use",
+          "items": [
+            "Amoore, L. (2020) Cloud Ethics: Algorithms and the Attributes of Ourselves and Others. Duke University Press.",
+            "Ananny, M. and Crawford, K. (2018) Seeing without knowing: limitations of the transparency ideal and its application to algorithmic accountability. New Media and Society 20(3).",
+            "Bowker, G. C. and Star, S. L. (1999) Sorting Things Out: Classification and Its Consequences. MIT Press.",
+            "Fricker, M. (2007) Epistemic Injustice: Power and the Ethics of Knowing. Oxford University Press.",
+            "Proctor, R. N. and Schiebinger, L. (eds) (2008) Agnotology: The Making and Unmaking of Ignorance. Stanford University Press.",
+            "Scott, J. C. (1998) Seeing Like a State. Yale University Press.",
+            "Star, S. L. (1999) The ethnography of infrastructure. American Behavioral Scientist 43(3).",
+            "Taylor, L. (2017) What is data justice? The case for connecting digital rights and freedoms globally. Big Data and Society 4(2)."
+          ]
+        }
+      ],
+      "open": [
+        "Which tradition is the primary frame? Choose one with supervisors and treat the rest as support.",
+        "Does the project add a concept, or apply existing ones to a new case?",
+        "Every citation is from the author's memory of the field and must be checked against the source before it is used."
+      ],
+      "sources": [
+        "LCAL_one_page_proposal.md",
+        "LCAL call: Being Human programme and the Decisions and Data clusters"
+      ],
+      "related": [
+        "lat",
+        "norm",
+        "methods",
+        "B2",
+        "A1"
+      ]
+    },
+
+    methods: {
+      "kind": "frame",
+      "title": "Research design",
+      "status": "candidate",
+      "summary": "How the thread would be studied in 3.5 years. Each strand answers one research question and says how it could fail. To be developed with supervisors.",
+      "sections": [
+        {
+          "h": "Strand 1: the infrastructure audit over time (question 1)",
+          "items": [
+            "Method: repeat the 652-site, 70-layer audit on a fixed schedule and log every failure with its date, service and failure type.",
+            "Analysis: how failures cluster by service, format, place and month; whether answered layers differ by deprivation band; how long a failure lasts. Descriptive, with no causal claim.",
+            "Output: a public, dated record of the state's data conditions.",
+            "It could fail if services stay stable and nothing changes. That would itself be a finding about permanence."
+          ]
+        },
+        {
+          "h": "Strand 2: the architecture as a probe (question 2)",
+          "items": [
+            "Method: give decision tools, including the validation architecture, the same site with layers removed, and record whether each output states the gap, ignores it or fills it.",
+            "Design: controlled removal of layers; compare a tool that records failure as unknown with one that treats it as absence.",
+            "Output: a typology of how tools represent absence.",
+            "It could fail if every tool behaves the same, which would leave the typology empty. It tests tools, not the people who use them."
+          ]
+        },
+        {
+          "h": "Strand 3: co-creation (questions 3 and 4)",
+          "items": [
+            "Method: workshops with residents and community groups on how a missing layer should look, what they would do with it, and which constraints they would want to change.",
+            "Output: design criteria for contestable absence, tried on live cases.",
+            "It could fail if groups have no use for it, which would show the question is the wrong one."
+          ]
+        },
+        {
+          "h": "What this is not",
+          "body": "It does not claim the architecture is the answer. The architecture is used to study how absence is represented and who can contest it."
+        },
+        {
+          "h": "Ethics and data",
+          "body": "The audit uses open government data and no personal data. Resident workshops need ethical approval and consent before they start."
+        },
+        {
+          "h": "Three and a half years",
+          "items": [
+            "Year 1: concepts and method; start the audit and the log.",
+            "Year 2: the probe; first analysis of the log.",
+            "Year 3: co-creation; writing.",
+            "Last six months: thesis."
+          ]
+        }
+      ],
+      "open": [
+        "Is the co-creation strand realistic in 3.5 years? A question for supervisors.",
+        "Which partner groups or authorities are needed, and by when?",
+        "How do the three strands join into one argument for the thesis?"
+      ],
+      "sources": [
+        "LCAL_one_page_proposal.md",
+        "NUMBERS_SINGLE_SOURCE_2026-11-11.md"
+      ],
+      "related": [
+        "lat",
+        "theory",
+        "A1",
+        "B2",
+        "D2",
+        "E2"
+      ]
+    },
+
+    norm: {
+      "kind": "frame",
+      "title": "Whose law? Whose liveable life?",
+      "status": "candidate",
+      "summary": "The framework treats natural law and social law as given constraint classes. This card turns that into a research question: who defines them, whose liveable life they protect, and how they can be contested.",
+      "sections": [
+        {
+          "h": "The assumption",
+          "body": "The framework says a proposal is admissible only inside NL ∩ SL. It does not say who writes natural law (the standards, thresholds and models that stand for the physical) or social law (statutes, policies and norms). People write both, in institutions, with interests."
+        },
+        {
+          "h": "Why it matters here",
+          "body": "Being Human asks how concepts from algorithmic systems become the conditions for deciding who or what counts as a liveable life. A gate that enforces a definition decides that too. If the definition is wrong or one-sided, the gate makes the error rigorous."
+        },
+        {
+          "h": "The research question",
+          "body": "Who decides what counts as natural and social law in an algorithmic planning decision, whose liveable life do those definitions protect, and what makes them contestable by the people they leave out?"
+        },
+        {
+          "h": "How it could be studied",
+          "items": [
+            "Trace one constraint end to end: who defined it, from what evidence, and by what route it can be revised. A threshold in a planning policy would do.",
+            "Compare what the gates protect with what residents say they need, using the contested sites and the campaign submissions.",
+            "Treat participation as amendment: can a resident change a constraint, not only object under it?"
+          ]
+        },
+        {
+          "h": "What would count against the framework",
+          "body": "If constraints cannot be shown to be revisable by those they bind, the intersection is a closed definition of admissibility, not a test of relational health. That would be a finding, and it would change the thesis."
+        }
+      ],
+      "open": [
+        "Is this a fifth research question, or the frame of all of them?",
+        "Does 'natural law' mislead in a field where it has a long philosophical meaning? 'Physical constraint' may be clearer."
+      ],
+      "sources": [
+        "LCAL call: Being Human programme",
+        "Relational health: NL ∩ SL card"
+      ],
+      "related": [
+        "rh",
+        "D2",
+        "A3",
+        "E1",
+        "E2",
+        "theory"
       ]
     },
 

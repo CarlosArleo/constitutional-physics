@@ -246,3 +246,8 @@ a.nitem { text-decoration: none; color: inherit; }
 .bal-cap { font-size: 11.5px; color: var(--muted); margin: 2px 0 0; }
 .bal-presets .rel { font: 12px/1.4 var(--font); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--ink); background: transparent; cursor: pointer; }
 .bal-presets .rel:hover { border-color: var(--ink2); }
+
+/* the thread lens: the part of the map that carries the PhD question, with the rest quietened */
+.thread-on .node:not(.th) .glyph, .thread-on .node:not(.th) .lbl, .thread-on .node:not(.th) .sub { opacity: .2; }
+.thread-on .edge { opacity: .28; }
+.thread-on .node.th .shape { stroke-width: 2.2; }
