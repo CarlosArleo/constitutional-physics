@@ -1170,7 +1170,7 @@ window.CP = (function () {
         { h: 'Limit', body: 'One workstation, one vantage point. Claims are observations at a point in time.' }
       ],
       open: ['The probes need a second vantage point and a second day.'],
-      figures: [{ title: 'What was observed', src: 'img/p02-failure-modes.svg', alt: 'A table of three services and how each failed: an error inside an HTTP 200, a refusal at the network edge, and no national service found.', caption: 'From paper P02, section 4. Three services, three different ways of failing.' }],
+      figures: [{ title: "Where ecological data goes missing", src: "img/data-deserts.svg", alt: "Bars of the share of sites in an ecological data desert by type: energy 63.6 percent, logistics 47.1, infill 36.6, sprawl 28.5; cohort 34.9.", caption: "The earlier version of this figure drew a curve by deprivation decile. Only the peak (47.4% in decile 6) and the flat trend (p = 0.34) are recorded, so the type breakdown is shown instead." }, { title: 'What was observed', src: 'img/p02-failure-modes.svg', alt: 'A table of three services and how each failed: an error inside an HTTP 200, a refusal at the network edge, and no national service found.', caption: 'From paper P02, section 4. Three services, three different ways of failing.' }],
       sources: ['05_Papers/P02_Open_in_Law_State_Data_Fragility/draft_v3.md, section 4'],
       related: ['B1', 'B2']
     },
@@ -1180,7 +1180,12 @@ window.CP = (function () {
       sections: [
         { h: 'Atlas rules', items: ['Universal join key is `index`, never `site_id`.', 'Tests assert N = 652.', 'Never coerce missing or errored values to false or zero.'] }
       ],
-      sources: ['atlas README.md'],
+      figures: [
+        { title: "Two kinds of protection", src: "img/shields-by-deprivation.svg", alt: "Bars: ancient woodland covers 9.2 percent of deprived sites and 33.1 percent of affluent ones; Heritage at Risk covers 16.1 percent of deprived and 2.5 percent of affluent.", caption: "Counts from the canonical numbers file. Odds ratios, so associations, not causes." },
+        { title: "Who owns the land", src: "img/land-ownership.svg", alt: "Bars: 60.9 percent of sites matched a corporate title, 39.1 percent (255 of 652) did not.", caption: "A missing match is an unknown owner, not an absent one." },
+        { title: "Best farmland", src: "img/bmv-farmland.svg", alt: "Bars of the share of sites on best and most versatile farmland by type: energy 72.7 percent, sprawl 54.2, logistics 50.0, infill 46.6; cohort 52.9.", caption: "An association across 652 sites; no causal claim." }
+      ],
+      sources: ['atlas README.md', 'The Epistemic Enclosure series (figures 03, 05, 10)'],
       related: ['B1', 'T4']
     },
     A3: {
@@ -1191,6 +1196,11 @@ window.CP = (function () {
         { h: 'Theory to anchor (check each)', items: ['Arnstein 1969, ladder of citizen participation', 'Davidoff, advocacy planning', 'Forester and Healey, communicative planning', 'Flyvbjerg, power in planning', 'Scott, legibility (Seeing Like a State)'] }
       ],
       open: ['Citations are from memory and unverified.', 'Is the 21-day window your thesis hinge, or one example of time-limited access?'],
+      figures: [
+        { title: "Thin data, same verdict", src: "img/outcome-null.svg", alt: "Bars: about 90 percent of decided sites were permitted whether or not they sat in a data desert.", caption: "A null result. It does not show the process is fair." },
+        { title: "The affordability wall", src: "img/affordability.svg", alt: "Bars of lower-quartile price to earnings for six Greater Manchester boroughs, from 5.39 to 8.81, all above a 4.5 times ceiling.", caption: "Taken from the series post; to re-check against the numbers file before it is cited." },
+        { title: "Empty homes and the Green Belt target", src: "img/empty-homes.svg", alt: "Bars: 12,824 long-term empty homes against a 21,030-home Green Belt target, 61.0 percent.", caption: "Taken from the series post; to re-check against the numbers file before it is cited." }
+      ],
       sources: ['THESIS_AND_PAPERS_MAP.md', 'P02 draft_v3.md, H3'],
       related: ['S1', 'E2']
     },

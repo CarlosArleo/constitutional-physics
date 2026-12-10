@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 292" width="460" height="292" role="img" aria-labelledby="t d">
+  <title id="t">Lower-quartile house price to earnings, Greater Manchester boroughs</title>
+  <desc id="d">Lower-quartile price to lower-quartile earnings: Oldham 5.39, Rochdale 6.1, Bolton 6.9, Manchester 7.2, Salford 7.7, Trafford 8.81, all above the 4.5 times mortgage ceiling.</desc>
+  <style>
+    .ink { fill: #121211; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mute { fill: #55554f; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .b1 { fill: #121211; } .b2 { fill: #121211; fill-opacity: .38; } .bg { fill: #121211; fill-opacity: .08; } .hi { fill: #eb6834; }
+    .ref { stroke: #121211; stroke-opacity: .55; stroke-width: 1; stroke-dasharray: 3 3; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #f1f0ec; } .mute { fill: #c3c2b8; } .b1 { fill: #f1f0ec; } .b2 { fill: #f1f0ec; fill-opacity: .4; } .bg { fill: #f1f0ec; fill-opacity: .1; } .ref { stroke: #f1f0ec; } .hi { fill: #d95926; } }
+  </style>
+  <text class="ink" x="8" y="22" font-size="13" font-weight="600">Every borough is above the mortgage ceiling</text>
+  <text class="mute" x="8" y="37" font-size="10.5">Lower-quartile house price divided by lower-quartile earnings</text>
+  <text class="ink" x="8" y="69" font-size="11">Oldham</text>
+  <rect class="bg" x="150" y="56" width="200" height="17"/>
+  <rect class="b1" x="150" y="56" width="107.8" height="17"/>
+  <text class="ink" x="358" y="69" font-size="11" font-weight="600">5.39x</text>
+  <text class="ink" x="8" y="95" font-size="11">Rochdale</text>
+  <rect class="bg" x="150" y="82" width="200" height="17"/>
+  <rect class="b1" x="150" y="82" width="122.0" height="17"/>
+  <text class="ink" x="358" y="95" font-size="11" font-weight="600">6.1x</text>
+  <text class="ink" x="8" y="121" font-size="11">Bolton</text>
+  <rect class="bg" x="150" y="108" width="200" height="17"/>
+  <rect class="b1" x="150" y="108" width="138.0" height="17"/>
+  <text class="ink" x="358" y="121" font-size="11" font-weight="600">6.9x</text>
+  <text class="ink" x="8" y="147" font-size="11">Manchester</text>
+  <rect class="bg" x="150" y="134" width="200" height="17"/>
+  <rect class="b1" x="150" y="134" width="144.0" height="17"/>
+  <text class="ink" x="358" y="147" font-size="11" font-weight="600">7.2x</text>
+  <text class="ink" x="8" y="173" font-size="11">Salford</text>
+  <rect class="bg" x="150" y="160" width="200" height="17"/>
+  <rect class="b1" x="150" y="160" width="154.0" height="17"/>
+  <text class="ink" x="358" y="173" font-size="11" font-weight="600">7.7x</text>
+  <text class="ink" x="8" y="199" font-size="11">Trafford</text>
+  <rect class="bg" x="150" y="186" width="200" height="17"/>
+  <rect class="hi" x="150" y="186" width="176.2" height="17"/>
+  <text class="ink" x="358" y="199" font-size="11" font-weight="600">8.81x</text>
+  <line class="ref" x1="240.0" y1="50" x2="240.0" y2="214"/>
+  <text class="mute" x="240.0" y="226" font-size="9.5" text-anchor="middle">4.5x mortgage ceiling</text>
+  <text class="mute" x="8" y="246" font-size="10.5">Six of the ten Greater Manchester boroughs are shown.</text>
+  <text class="mute" x="8" y="260" font-size="10.5">All ten sit above the ceiling, from 5.39x to 8.81x.</text>
+  <text class="mute" x="8" y="284" font-size="9.5">ONS ratios, 2024/25, as published in the series post. Not yet re-checked against the numbers file.</text>
+</svg>
