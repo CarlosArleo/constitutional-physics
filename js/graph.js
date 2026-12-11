@@ -35,6 +35,16 @@
     { id: 'zoneB', x: 480, y: 104, w: 416, h: 350, label: C.zones[1].title }
   ];
 
+  /* depth: the map is shown in three layers, from the thread alone to everything */
+  const SURFACE = ['lat', 'A1', 'A2', 'B2', 'D2', 'A3', 'E2', 'norm'];
+  const MIDDLE = SURFACE.concat(['C1', 'C2', 'D1', 'D3', 'E1', 'rh', 'theory', 'methods']);
+  const SPOS = { lat: [460, 270], A1: [130, 410], A2: [295, 410], B2: [460, 410], D2: [625, 410], A3: [790, 410], norm: [625, 560], E2: [790, 560] };
+  const MPOS = { theory: [255, 560], methods: [470, 560], norm: [685, 560] };
+  const THREAD_EDGES = [['A1', 'A2', 'flow'], ['A2', 'B2', 'flow'], ['B2', 'D2', 'flow'], ['D2', 'A3', 'flow'], ['A3', 'E2', 'flow'], ['lat', 'A1', 'rel'], ['norm', 'D2', 'rel']];
+  const depthOf = (id) => (SURFACE.includes(id) ? 1 : MIDDLE.includes(id) ? 2 : 3);
+  const D_NAME = ['', 'Surface', 'Middle', 'Deep'];
+  const initDepth = (() => { const q = parseInt(new URLSearchParams(location.search).get('depth'), 10); return q >= 1 && q <= 3 ? q : 1; })();
+
   const nodes = {};
   let archPath = 'thesis';
   const archOf = (id) => { const a = C.arch && C.arch[id]; return a ? (archPath === 'live' && a.live ? a.live : a) : null; };
@@ -161,17 +171,23 @@
   }
 
   /* ---- layout + animation ---------------------------------------------- */
-  const state = { sel: null, edges: [], k: 1, raf: 0 };
+  const state = { sel: null, edges: [], k: 1, raf: 0, depth: initDepth };
+  const vis = (id) => depthOf(id) <= state.depth;
+  function posFor(n) {
+    if (state.depth === 1 && SPOS[n.id]) return SPOS[n.id];
+    if (state.depth === 2) return MPOS[n.id] || [n.ox, n.oy + 80];
+    return [n.ox, n.oy];
+  }
   const sortNb = (a, b) => TYPE_ORDER.indexOf(nodes[a].type) - TYPE_ORDER.indexOf(nodes[b].type) || nodes[a].title.localeCompare(nodes[b].title);
   const neighbours = (id) => [...(adj[id] ? adj[id].keys() : [])].sort(sortNb);
 
   function targets(sel) {
     const t = {};
-    Object.values(nodes).forEach((n) => { t[n.id] = { x: n.ox, y: n.oy, o: 1 }; });
+    Object.values(nodes).forEach((n) => { const p = posFor(n); t[n.id] = vis(n.id) ? { x: p[0], y: p[1], o: 1 } : { x: n.ox, y: n.oy, o: 0 }; });
     if (!sel) return t;
     Object.values(nodes).forEach((n) => { t[n.id] = { x: n.x, y: n.y, o: 0 }; });
     t[sel] = { x: W / 2, y: H / 2, o: 1 };
-    const nb = neighbours(sel), n = nb.length;
+    const nb = neighbours(sel).filter(vis), n = nb.length;
     const rx = n <= 4 ? 230 : 320, ry = n <= 4 ? 190 : 245;
     nb.forEach((id, i) => {
       const a = -Math.PI / 2 + (Math.PI * 2 * i) / n + (n === 1 ? Math.PI / 2 : 0);
@@ -180,8 +196,8 @@
     return t;
   }
   function edgeList(sel) {
-    if (!sel) return overviewEdges;
-    return neighbours(sel).map((id) => ({ a: sel, b: id, kind: adj[sel].get(id) }));
+    if (!sel) return state.depth === 1 ? THREAD_EDGES.map(([a, b, kind]) => ({ a, b, kind, arrow: kind === 'flow' })) : overviewEdges.filter((e) => vis(e.a) && vis(e.b));
+    return neighbours(sel).filter(vis).map((id) => ({ a: sel, b: id, kind: adj[sel].get(id) }));
   }
 
   function path(a, b, trimA, trimB) {
@@ -201,11 +217,12 @@
       n.g.setAttribute('transform', 'translate(' + n.x.toFixed(1) + ' ' + n.y.toFixed(1) + ')');
       n.g.style.opacity = n.o.toFixed(3);
       n.g.style.pointerEvents = n.o < 0.5 ? 'none' : '';
+      n.g.setAttribute('tabindex', n.o < 0.5 ? '-1' : '0');
     });
     paintEdges();
     gEdges.style.opacity = Math.min(1, Math.max(0, (k - 0.35) / 0.65));
-    gRegions.style.opacity = state.sel ? 1 - k : k;
-    if (state.sel === null && k === 1) gRegions.style.opacity = 1;
+    gRegions.style.opacity = state.depth < 3 ? 0 : state.sel ? 1 - k : k;
+    if (state.depth === 3 && state.sel === null && k === 1) gRegions.style.opacity = 1;
   }
   function buildEdges() {
     gEdges.replaceChildren();
@@ -389,7 +406,7 @@
     body.appendChild(fm);
     body.appendChild(h('p', 'formula-cap', 'Natural law and social law at the same time. Admissible means inside the intersection: not a balance of the two.'));
     body.appendChild(h('p', '', 'A map of the data, the algorithms and the liveable life they act on. Select any node and the map reorganises around it.'));
-    body.appendChild(h('p', '', 'One thread runs through all of it: missing data and accountability in planning. Switch on The thread, top right, to see it alone.'));
+    body.appendChild(h('p', '', state.depth === 1 ? 'This is the surface: only the thread that runs through it all, missing data and accountability in planning. Use Go deeper, below the map, to add the evidence and then the machinery.' : state.depth === 2 ? 'Middle layer: the thread plus the evidence and the gates. The thread button, top right, dims everything but the thread.' : 'Deep layer: the whole map. The thread button, top right, dims everything but the thread.'));
     const t = h('button', 'linklike', 'Read the candidate thesis'); t.addEventListener('click', () => select('thesis')); body.appendChild(t);
     const groups = [['circle', 'Data'], ['triangle', 'Algorithms'], ['diamond', 'Liveable life'], ['concept', 'Concepts'], ['horizon', 'Horizon'], ['square', 'Papers'], ['hex', 'Spine']];
     const list = h('div', 'accs');
@@ -490,6 +507,7 @@
   function select(id, instant) {
     if (id && !nodes[id]) return;
     if (id === state.sel) return;
+    if (id && depthOf(id) > state.depth) { state.depth = depthOf(id); paintDepthUi(); }
     go(id, instant);
     renderPanel();
     history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
@@ -497,9 +515,30 @@
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!keyCard.hidden) keyCard.hidden = true; else if (state.sel) select(null); } });
 
+  /* ---- depth ------------------------------------------------------------ */
+  const hero = document.getElementById('hero');
+  const depthBtns = [...document.querySelectorAll('.depth [data-d]')];
+  const dive = document.getElementById('dive');
+  function paintDepthUi() {
+    hero.dataset.depth = state.depth; document.body.dataset.depth = state.depth;
+    depthBtns.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.d === state.depth)));
+    const more = state.depth === 1 ? MIDDLE.length - SURFACE.length : Object.keys(nodes).length - MIDDLE.length;
+    dive.textContent = state.depth === 3 ? 'Back to the surface \u2191' : 'Go deeper (+' + more + ') \u2193';
+  }
+  function setDepth(d) {
+    d = Math.max(1, Math.min(3, d)); if (d === state.depth) return;
+    state.depth = d; paintDepthUi();
+    const keep = state.sel && depthOf(state.sel) <= d ? state.sel : null;
+    if (state.sel && !keep) history.replaceState(null, '', location.pathname + location.search);
+    go(keep); renderPanel();
+  }
+  depthBtns.forEach((b) => b.addEventListener('click', () => setDepth(+b.dataset.d)));
+  dive.addEventListener('click', () => setDepth(state.depth === 3 ? 1 : state.depth + 1));
+  paintDepthUi();
+
   state.edges = []; buildEdges(); paint(1); toneNodes(); paintBadges(); renderPanel();
   const start = location.hash.slice(1);
-  if (nodes[start]) { state.sel = null; select(start, true); }
+  if (nodes[start]) { state.sel = null; select(start, true); } else { go(null, true); }
 
   window.CPUI = { openItem: (id) => select(id), closeDrawer: () => select(null) };
 })();

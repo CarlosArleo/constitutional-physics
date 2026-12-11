@@ -30,6 +30,12 @@
 
   <div class="graph-wrap">
     <svg id="graph" role="group" aria-label="Concept map. Select a node to see its connections."></svg>
+    <div class="depth" role="group" aria-label="How much of the map to show">
+      <button class="pill" data-d="1" aria-pressed="true">Surface</button>
+      <button class="pill" data-d="2" aria-pressed="false">Middle</button>
+      <button class="pill" data-d="3" aria-pressed="false">Deep</button>
+      <button class="dive" id="dive" type="button">Go deeper</button>
+    </div>
   </div>
 
   <aside id="panel" aria-live="polite"></aside>
