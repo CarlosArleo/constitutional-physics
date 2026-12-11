@@ -189,6 +189,7 @@ footer { max-width: 1376px; margin: 56px auto 0; padding: 22px 0 48px; border-to
   .bar { left: 20px; right: 20px; }
   .graph-wrap { position: relative; height: auto; min-height: 0; padding: 88px 0 12px; }
   #graph { max-height: none; min-width: 720px; }
+  .hero[data-depth="1"] #graph, .hero[data-depth="2"] #graph { min-width: 0; width: 100%; }
   .graph-wrap { overflow-x: auto; justify-content: flex-start; }
   #panel { position: static; max-height: none; margin: 0 0 40px; }
   .flows { padding: 16px 20px 0; }
@@ -263,3 +264,20 @@ body[data-depth="3"] { background-color: color-mix(in srgb, var(--page), var(--i
 .hero[data-depth="1"] #thread-btn { display: none; }
 @media (prefers-reduced-motion: reduce) { .dive { animation: none; } body { transition: none; } }
 @media (max-width: 1100px) { .depth { position: static; transform: none; margin-top: 8px; } .graph-wrap { flex-wrap: wrap; } .depth { flex-basis: 100%; } }
+
+/* phones: the surface is a column that fits the screen; deeper layers scroll sideways */
+@media (max-width: 700px) {
+  .hero { padding: 0 14px; }
+  .bar { top: 16px; left: 14px; right: 14px; flex-wrap: wrap; row-gap: 10px; align-items: center; }
+  .brand span { display: none; }
+  .tools { gap: 6px; flex-wrap: wrap; }
+  .pill { padding: 6px 10px; font-size: 10.5px; letter-spacing: .1em; }
+  .graph-wrap { padding: 96px 0 8px; }
+  #graph.portrait { min-width: 0; width: 100%; }
+  #graph:not(.portrait) { min-width: 760px; }
+  .depth { gap: 6px; }
+  .dive { margin-left: 0; flex-basis: 100%; text-align: center; }
+  .hero[data-depth="3"] .scroll-hint { display: block; flex-basis: 100%; }
+}
+.scroll-hint { display: none; text-align: center; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+@media (hover: none) { .node .hit { r: 36px; } }

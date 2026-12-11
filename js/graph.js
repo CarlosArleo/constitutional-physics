@@ -4,7 +4,9 @@
   const C = window.CP;
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.getElementById('graph');
-  const W = 920, H = 880;
+  let W = 920, H = 880;
+  const phone = matchMedia('(max-width: 700px)');
+  const tablet = matchMedia('(max-width: 1100px)');
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   const root = document.documentElement;
 
@@ -40,6 +42,9 @@
   const MIDDLE = SURFACE.concat(['C1', 'C2', 'D1', 'D3', 'E1', 'rh', 'theory', 'methods']);
   const SPOS = { lat: [460, 270], A1: [130, 410], A2: [295, 410], B2: [460, 410], D2: [625, 410], A3: [790, 410], norm: [625, 560], E2: [790, 560] };
   const MPOS = { theory: [255, 560], methods: [470, 560], norm: [685, 560] };
+  /* on a phone the surface runs top to bottom instead of left to right */
+  const PPOS = { lat: [320, 150], A1: [120, 150], A2: [120, 270], B2: [120, 390], D2: [120, 510], norm: [320, 510], A3: [120, 630], E2: [120, 750] };
+  const PPOS2 = { lat: [70, 90], rh: [210, 90], A1: [70, 210], A3: [210, 210], norm: [350, 210], A2: [70, 330], D1: [210, 330], D2: [350, 330], B2: [70, 450], C1: [210, 450], D3: [350, 450], C2: [210, 570], E1: [350, 570], theory: [70, 690], methods: [210, 690], E2: [350, 690] };
   const THREAD_EDGES = [['A1', 'A2', 'flow'], ['A2', 'B2', 'flow'], ['B2', 'D2', 'flow'], ['D2', 'A3', 'flow'], ['A3', 'E2', 'flow'], ['lat', 'A1', 'rel'], ['norm', 'D2', 'rel']];
   const depthOf = (id) => (SURFACE.includes(id) ? 1 : MIDDLE.includes(id) ? 2 : 3);
   const D_NAME = ['', 'Surface', 'Middle', 'Deep'];
@@ -173,7 +178,15 @@
   /* ---- layout + animation ---------------------------------------------- */
   const state = { sel: null, edges: [], k: 1, raf: 0, depth: initDepth };
   const vis = (id) => depthOf(id) <= state.depth;
+  const portrait = () => phone.matches && state.depth < 3;
+  function fitView() {
+    W = portrait() ? 420 : 920; H = portrait() ? (state.depth === 1 ? 830 : 780) : 880;
+    const crop = !portrait() && tablet.matches && state.depth === 1;
+    svg.setAttribute('viewBox', crop ? '0 200 920 420' : '0 0 ' + W + ' ' + H);
+    svg.classList.toggle('portrait', portrait());
+  }
   function posFor(n) {
+    if (portrait()) return (state.depth === 1 ? PPOS : PPOS2)[n.id] || [n.ox, n.oy];
     if (state.depth === 1 && SPOS[n.id]) return SPOS[n.id];
     if (state.depth === 2) return MPOS[n.id] || [n.ox, n.oy + 80];
     return [n.ox, n.oy];
@@ -188,7 +201,7 @@
     Object.values(nodes).forEach((n) => { t[n.id] = { x: n.x, y: n.y, o: 0 }; });
     t[sel] = { x: W / 2, y: H / 2, o: 1 };
     const nb = neighbours(sel).filter(vis), n = nb.length;
-    const rx = n <= 4 ? 230 : 320, ry = n <= 4 ? 190 : 245;
+    const rx = (n <= 4 ? 230 : 320) * (W / 920), ry = (n <= 4 ? 190 : 245) * (H / 880);
     nb.forEach((id, i) => {
       const a = -Math.PI / 2 + (Math.PI * 2 * i) / n + (n === 1 ? Math.PI / 2 : 0);
       t[id] = { x: W / 2 + Math.cos(a) * rx, y: H / 2 + Math.sin(a) * ry, o: 1 };
@@ -507,7 +520,7 @@
   function select(id, instant) {
     if (id && !nodes[id]) return;
     if (id === state.sel) return;
-    if (id && depthOf(id) > state.depth) { state.depth = depthOf(id); paintDepthUi(); }
+    if (id && depthOf(id) > state.depth) { state.depth = depthOf(id); fitView(); paintDepthUi(); }
     go(id, instant);
     renderPanel();
     history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
@@ -527,14 +540,16 @@
   }
   function setDepth(d) {
     d = Math.max(1, Math.min(3, d)); if (d === state.depth) return;
-    state.depth = d; paintDepthUi();
+    state.depth = d; fitView(); paintDepthUi();
     const keep = state.sel && depthOf(state.sel) <= d ? state.sel : null;
     if (state.sel && !keep) history.replaceState(null, '', location.pathname + location.search);
     go(keep); renderPanel();
   }
   depthBtns.forEach((b) => b.addEventListener('click', () => setDepth(+b.dataset.d)));
   dive.addEventListener('click', () => setDepth(state.depth === 3 ? 1 : state.depth + 1));
-  paintDepthUi();
+  fitView(); paintDepthUi();
+  phone.addEventListener('change', () => { fitView(); go(state.sel, true); });
+  tablet.addEventListener('change', fitView);
 
   state.edges = []; buildEdges(); paint(1); toneNodes(); paintBadges(); renderPanel();
   const start = location.hash.slice(1);
